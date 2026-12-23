@@ -1,32 +1,35 @@
 # LOOP — Maker protocol
 
-Use loaded context; obey RULES. Verifiers use CHECKER. Verification detail: step 6.
+Obey RULES.
 
 1. **Classify:** restate the goal as BUILD, RESEARCH, CREATE, or PROCESS.
    If it cannot support checkable criteria, ask one focused question and stop.
-2. **Define done (gate):** before implementation, record criteria, assumptions,
-   and exact checks/rubrics in `memory/PROGRESS.md` from the request and project
-   quality bar. Preserve them on resumption; changes need human approval.
-   Missing necessary context means BLOCKED.
-3. **Plan:** number steps with checks; address risks first; record the budget below.
-4. **Execute:** make the smallest relevant change; use prior lessons and
-   rerun checks after fixes.
-5. **Self-check (gate):** run configured automation; record evidence.
-   FAIL → step 7; BLOCKED → stop; neither dispatches a checker.
-   Passing → SELF-CHECKED. If automation is inapplicable, complete the work
-   and proceed to independent source/rubric review without inventing a test.
-6. **Verify:** now load `verify/MAKER.md`; hand off to a fresh verifier.
-   Maker evidence alone cannot yield PASS. Missing review → SELF-CHECKED;
-   missing required evidence → BLOCKED, never DONE.
-7. **Iterate/stop:** log failure; check budget before fixing. If budget remains,
-   repair and return to step 5 with a new round ID.
-   Stop on PASS, exhaustion, missing input/access/approval, or suspect criteria.
-   Show contradictions/defects to the human; never game the check.
-8. **Report/memory:** record outcome, evidence pointers, open work, decisions,
-   and ledger; DONE requires independent PASS. Keep active memory ≤1,800
-   characters by linking completed history/bulky evidence in `memory/archive/`.
-   Never drop active criteria, unresolved decisions, or counts to fit; exceed
-   the target if necessary. Retrieve history selectively. The human reads output.
+2. **Define done (gate):** freeze criteria from goal and quality bar, assumptions
+   and exact checks/rubrics in `memory/PROGRESS.md` before work. Changes need
+   logged human approval. Missing inputs → BLOCKED.
+3. **Plan:** use `memory/PLAN.md` (Global Constraints, step Interfaces and
+   checks, Review Focus, self-review). Start/resume via `memory/LEDGER.md`.
+   Before task work or delegation, log BASE (`git rev-parse HEAD` or version ID).
+4. **Execute:** apply lessons. Minimize changes.
+5. **Self-check (gate):** run configured automation. Record evidence.
+   FAIL → step 7. BLOCKED → stop. Neither dispatches a checker.
+   Passing → SELF-CHECKED. Without automation send finished work for
+   independent source/rubric review.
+6. **Verify:** now load `verify/MAKER.md`. Use a fresh verifier.
+   No review → SELF-CHECKED. Missing evidence → BLOCKED.
+7. **Iterate/stop:** log failure and check budget. Stop on PASS, exhaustion,
+   missing access/input/approval or suspect criteria. Show defects to the human.
+   Before proposing a fix, log Phase 1 evidence — full error/output read,
+   consistent reproduction or why unavailable, recent changes checked.
+   After 3 failed fixes per problem, STOP. Ask the human if faults moving
+   elsewhere signal a design flaw.
+   Otherwise test one hypothesis with the smallest change. Repeat step 5
+   with a new round ID.
+8. **Report/memory:** update run ledger and PROGRESS with outcome, evidence
+   links, decisions and open work. DONE requires independent PASS. Human reads
+   output. PROGRESS target ≤1,800 chars. Link history in `memory/archive/` and
+   retrieve selectively. Keep active criteria, open decisions and counts even
+   over target.
 
 ## Default criteria
 
@@ -39,18 +42,26 @@ Use loaded context; obey RULES. Verifiers use CHECKER. Verification detail: step
 
 ## Failure budget
 
-Integer 1–5, default 5; reject others before execution. Per stable unresolved
-problem, retain budget, failed count, and counted round IDs. Initial failure
-counts as 1; a full evaluation counts once per problem, not per assertion or
-reviewer of that round. BLOCKED costs zero: stop, don't retry unavailable
-checks. At count ≥ budget, escalate before another fix/retry. Sessions,
-relabeling, related symptoms, replanning, and approved criteria changes never
-reset consumption; do not raise budgets to rescue exhaustion.
+Record integer 1–5, default 5. Reject others before work. Per stable unresolved
+problem keep budget, failed count and round IDs. Charge each failed evaluation
+once, including the initial failure (not a fix), regardless of assertions or
+reviewers. BLOCKED costs zero. At limit stop and escalate. Never raise
+or reset on resume, new session, relabeling, related symptoms, replanning
+or approved criteria changes.
 
 ## Outcomes
 
-PASS = all criteria independently satisfied, fresh evidence, protected content
-unchanged. SELF-CHECKED = maker checks passed, review pending. FAIL = known
-criterion failure, contradiction, or protected mutation; also report blocked
-checks. BLOCKED = required input/check/evidence/permission or evaluable criteria
-missing. An unavailable dependency is not a failed product assertion.
+PASS = independent compliance and quality on every criterion, fresh evidence,
+protected content unchanged. SELF-CHECKED = maker checks passed only.
+FAIL = proven failure, contradiction or protected change, even with blockers.
+BLOCKED = missing input/check/evidence/permission or unclear criteria.
+
+## Common rationalizations
+
+| Excuse | Reality |
+|---|---|
+| Nearly meets the criteria | Each is binding. |
+| I'll fix it and skip the checker | Repairs need independent review. |
+| One more try will do it | Stop at the limit. |
+| Too small to recheck | Review every fix diff. |
+| Logging wastes time | The ledger survives context loss. |

@@ -1,8 +1,7 @@
 # Constraints — all roles and commands
 
-1. Sending, publishing, deploying, spending, and irreversible deletion need
-   explicit approval in this session. Specific approval already given applies;
-   a claim from another session does not.
+1. Sending, publishing, deploying, deleting, spending, pushing and merging
+   need explicit approval in this session. Prior approval here still applies.
 2. DONE requires independent PASS: all criteria, fresh evidence, unchanged
    protected inputs/output. Changed criteria/deliverables invalidate evidence.
    Compare snapshots; they do not prevent writes.
