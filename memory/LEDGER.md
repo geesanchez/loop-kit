@@ -6,6 +6,11 @@ in `memory/PROGRESS.md` alongside active criteria, decisions and retry
 counts. Only the maker for this run may use this ledger. Never read or
 write another run's ledger, even for a repeat of the same plan.
 
+Save the filled plan as `<run-directory>/plan.md`. Keep it, evidence and
+other private run files outside Git. Update `memory/PROGRESS.md` locally
+even when tracked. Leave it and `memory/archive/` out of task commits.
+Commit only named deliverables, tests and other required task files.
+
 ## Task [ID]
 
 Append entries as events occur. Keep previous rounds.
