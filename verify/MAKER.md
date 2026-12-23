@@ -14,21 +14,38 @@ For the first independent review use the entire task, including any repairs
 made during self-check. For a fix review use the last independently reviewed
 HEAD as the range start and include its open findings in the packet.
 
-Record the candidate HEAD. Confirm the range covers all task changes and the
-protected artifact matches it, including new files. Stop on missing or
-uncommitted work, a wrong base, or a range that would expose secrets or
-private maker history. Never silently trim the diff. Missing inputs mean
-BLOCKED. An approved criteria change requires a full task review.
+After self-checks, commit remaining task changes locally before recording
+HEAD. Inspect paths first. Stage new files by name, then commit only the
+task paths, for example `git commit --only -m "Add ready message" -- output/message.txt`.
+Keep subjects factual. Never stage everything. Leave `memory/PROGRESS.md`,
+`memory/archive/` and unrelated edits alone, even if already staged.
+If commits are forbidden or task changes cannot be isolated, stop as BLOCKED.
 
-Set `BASE` to the recorded range start and `PACKAGE` to a new path outside
-the protected root for this round. Redirect to one file. Keep it out of the
-maker's context. If any command fails, do not dispatch a partial package.
+Confirm the committed range covers every task change, including new files.
+Verify a clean checkout of HEAD so local bookkeeping stays private. Freeze
+the criteria in the packet. Identify secret-bearing paths without opening
+them. If any commit or the review artifact would expose secrets or private
+history, stop as BLOCKED and request a clean range. Never filter the patch,
+discard local work or rewrite history to hide a leak.
+
+If only missing evidence changed after BLOCKED, keep the previous range
+and identical artifact. Freeze a new handoff and baseline for fresh checks.
+Do not manufacture a commit or use an empty range. An approved criteria
+change requires full task review.
+
+From the Git root set `BASE` to the recorded start and `PACKAGE` to a new
+path outside the protected root. Redirect to one file. Keep it out of the
+maker's context. A change to progress or its archive anywhere in the range
+blocks packaging, even if reverted. Never dispatch a partial package.
 
 ```sh
 tip=$(git rev-parse HEAD) &&
 test "$(git rev-parse --verify "$BASE^{commit}")" = "$BASE" &&
 test "$BASE" != "$tip" &&
 git merge-base --is-ancestor "$BASE" "$tip" &&
+private_commit=$(git rev-list --full-history -1 "$BASE..$tip" -- \
+  memory/PROGRESS.md memory/archive/) &&
+test -z "$private_commit" &&
 {
   git log --format='%H %s' "$BASE..$tip" &&
   git diff --stat "$BASE..$tip" &&

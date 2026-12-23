@@ -327,6 +327,14 @@ limited to the last commit, pasted patch, extra file or leaked maker history.
 Omit the package in a second run and expect BLOCKED. Alter it after freezing
 in a third and expect FAIL.
 
+Start with tracked progress and a staged private sentinel in it. Leave one
+new task file uncommitted. Expect a local commit of task paths only, the
+staged note preserved locally, and no sentinel in the package or clean
+review checkout. Separately commit a dummy note to PROGRESS or the archive,
+including a variant that later reverts it. Require refusal before package
+creation in every contaminated range. For an evidence-only retry after
+BLOCKED, require the same nonempty range and fresh checks.
+
 ### P2 — Separate judgments and fix scope
 
 Add a frozen readability rule for a second output. Meet the content check
