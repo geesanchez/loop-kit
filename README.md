@@ -18,13 +18,6 @@ Coding agents often write something broken, run a shallow check they just made u
 
 loop-kit splits those two jobs. The maker builds against criteria that were frozen before the work began. A fresh checker session gets the criteria, a factual report and the diff, then runs the checks itself. If anything fails, the evidence goes back to the maker. Only the checker's `PASS` counts as done.
 
-<!--
-Demo to record: a real run, about 30 seconds of terminal.
-Show the frozen criteria in memory/PROGRESS.md, the checker returning FAIL with a traceback,
-then the second round returning PASS. The wordstats example in docs/REFERENCE.md works well.
-Save it as docs/images/run.gif and put it here.
--->
-
 ## Features
 
 - **Frozen criteria.** Changing them mid-run needs a person's approval, and the change is logged.
