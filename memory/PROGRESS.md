@@ -28,7 +28,7 @@ Status: DONE
 
 ## Current evidence / next action
 23 tests and independent review PASS; source integrity unchanged.
-Core 4,878 characters. Pushed 817a8b1; remote matched. No merge.
+Core 4,878 characters. Pushed b0a0693; remote matched. No merge.
 Token thresholds cover shipped templates, not arbitrary project content.
 
 ## Relevant history

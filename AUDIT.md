@@ -1,6 +1,6 @@
 # Loop-kit v2 draft · source audit
 
-Before edits, the clean kit at `e159540d96928a912e0e79518d57ff442da6432c`
+Before edits, the clean kit at `b9c44e52c055477cd38b08e3a3e216f944d8987f`
 ran 23 tests with zero failures (`python3 -B -m unittest discover -s tests -v`).
 This audit uses [Superpowers v7.1.0, MIT](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills).
 Paths below start at that revision's `skills/`. SDD denotes

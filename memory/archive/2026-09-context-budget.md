@@ -34,7 +34,7 @@ push the branch, and do not merge. Active criteria/ledger remain in PROGRESS.
   (19 integrity tests plus four context/entry regression tests).
 - `git diff --check`: exit 0.
 - Local Markdown links resolved; AGENTS and CLAUDE are byte-identical.
-- Previous archive matches `git show 93b9896:memory/PROGRESS.md` byte-for-byte.
+- Previous archive matches `git show dbcf579:memory/PROGRESS.md` byte-for-byte.
 - Before slimming, committed startup text was 21,702 characters; the original
   main kit was 8,881. Draft-4 was 8,109 before updating active bookkeeping;
   final published figures must be measured again after that update.
@@ -55,13 +55,13 @@ No new live host-compliance probes were performed in this compression cycle.
   active memory and this evidence record excluded as bookkeeping; criteria
   were separately frozen. No source exemption.
 - Reviewed startup 7,959 characters (estimated 1,989.75 tokens); instructions
-  4,878; active memory 1,603. This is 63.3% less startup text than 93b9896.
+  4,878; active memory 1,603. This is 63.3% less startup text than dbcf579.
   Small bookkeeping updates may alter the final count; budget tests are
   rechecked after those changes. Original main was 8,881 characters.
 
 ## Publication
 
-Source commit `817a8b17cd4ec7e9c901b7e3167a73e815435b86` was pushed to
+Source commit `b0a069348df59de2be646ccb8be0b1dd4e8568df` was pushed to
 `geesanchez/loop-kit`, branch `codex/verification-contract`. GitHub's ref API
 and local HEAD returned that same SHA. No merge was performed. This receipt
 is a subsequent bookkeeping-only commit; protected source is unchanged.
