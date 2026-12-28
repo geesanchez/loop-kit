@@ -18,7 +18,7 @@ below; never replace missing evidence with an expected outcome.
   interpretation of these scenarios is useful review evidence, but is not a
   live probe or a substitute for one.
 
-The [README](../README.md) documents the integrity helper and installation
+The [reference](../docs/REFERENCE.md) documents the integrity helper and installation
 workflow. Its snapshot/check commands can supply artifact-comparison evidence
 for these probes. A baseline detects later changes; it does not prevent them.
 Before/after hashes do not detect intermediate changes that are reverted;
